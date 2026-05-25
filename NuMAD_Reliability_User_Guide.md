@@ -2,10 +2,10 @@
 
 本文档说明如何使用本代码包，将 Sandia NuMAD 的 `examples/optimization/exampleBlade.yaml` 叶片模型封装为可靠性分析算例。代码提供两类极限状态函数：
 
-- **位移失效**：\( g_u(X)=u_{\mathrm{allow}}-u_{\max}(X) \)
-- **强度失效**：\( g_s(X)=1-FI_{\max}(X) \)
+- **位移失效**：<strong>g<sub>u</sub>(X) = u<sub>allow</sub> − u<sub>max</sub>(X)</strong>
+- **强度失效**：<strong>g<sub>s</sub>(X) = 1 − FI<sub>max</sub>(X)</strong>
 
-其中，\(u_{\max}\) 为 NuMAD + ANSYS 计算得到的叶片位移响应，\(FI_{\max}\) 为最大材料失效指数。
+其中，u<sub>max</sub> 为 NuMAD + ANSYS 计算得到的叶片位移响应，FI<sub>max</sub> 为最大材料失效指数。
 
 ---
 
@@ -134,14 +134,12 @@ Prob.sd  = Prob.mu .* Prob.cov;
 
 极限状态函数为：
 
-\[
-g_u(X)=u_{\mathrm{allow}}-u_{\max}(X)
-\]
+<strong>g<sub>u</sub>(X) = u<sub>allow</sub> − u<sub>max</sub>(X)</strong>
 
 其中：
 
-- \(u_{\mathrm{allow}}\)：允许最大位移；
-- \(u_{\max}(X)\)：当前随机样本下，NuMAD + ANSYS 计算得到的叶片最大位移。
+- u<sub>allow</sub>：允许最大位移；
+- u<sub>max</sub>(X)：当前随机样本下，NuMAD + ANSYS 计算得到的叶片最大位移。
 
 判断准则：
 
@@ -180,13 +178,11 @@ end
 
 极限状态函数为：
 
-\[
-g_s(X)=1-FI_{\max}(X)
-\]
+<strong>g<sub>s</sub>(X) = 1 − FI<sub>max</sub>(X)</strong>
 
 其中：
 
-- \(FI_{\max}(X)\)：当前随机样本下，NuMAD + ANSYS 得到的最大失效指数。
+- FI<sub>max</sub>(X)：当前随机样本下，NuMAD + ANSYS 得到的最大失效指数。
 
 判断准则：
 
